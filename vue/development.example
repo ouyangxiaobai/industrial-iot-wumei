@@ -1,0 +1,9 @@
+ENV=development
+VUE_APP_TITLE=IoT
+VUE_APP_BASE_API=/dev-api
+VUE_APP_MQTT_API=/mqtt-api
+VUE_APP_SERVER_API_URL=http://localhost:8080
+VUE_APP_EMQX_API_URL=http://localhost:18083
+VUE_APP_EMQX_SERVER_URL=ws://localhost:8083/mqtt
+VUE_APP_MQTT_USERNAME=
+VUE_APP_BAI_DU_AK=

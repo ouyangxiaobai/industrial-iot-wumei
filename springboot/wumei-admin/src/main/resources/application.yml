@@ -1,0 +1,136 @@
+
+ruoyi:
+
+  name: ruoyi
+
+  version: 3.8.0
+
+  copyrightYear: 2021
+
+  demoEnabled: false
+
+  profile: ./local-data
+
+  addressEnabled: true
+
+  captchaType: math
+
+
+server:
+
+  port: 8080
+  servlet:
+
+    context-path: /
+  tomcat:
+
+    uri-encoding: UTF-8
+
+    max-threads: 800
+
+    min-spare-threads: 30
+
+
+logging:
+  level:
+    com.ruoyi: debug
+    org.springframework: warn
+
+
+spring:
+
+  messages:
+
+    basename: i18n/messages
+  profiles:
+    active: druid
+
+  servlet:
+    multipart:
+
+      max-file-size:  10MB
+
+      max-request-size:  20MB
+
+  devtools:
+    restart:
+
+      enabled: true
+
+  redis:
+
+    host: localhost
+
+    port: 6379
+
+    database: 0
+
+
+
+    timeout: 10s
+    lettuce:
+      pool:
+
+        min-idle: 0
+
+        max-idle: 8
+
+        max-active: 8
+
+        max-wait: -1ms
+
+  mqtt:
+    username: ${MQTT_USERNAME}
+    password: ${MQTT_PASSWORD}
+    host-url: ${MQTT_URL:tcp://127.0.0.1:1883}
+    client-id: ${random.int}                   # 客户端Id，不能相同，采用随机数 ${random.value}
+    default-topic: test                        # 默认主题
+    timeout: 30                                # 超时时间
+    keepalive: 30                              # 保持连接
+    clearSession: true                         # 清除会话(设置为false,断开连接，重连后使用原来的会话 保留订阅的主题，能接收离线期间的消息)
+  task:
+    execution:
+      pool:
+        core-size: 10         # 最小连接数
+        max-size: 30          # 最大连接数
+        queue-capacity: 3000  # 最大容量
+
+
+token:
+
+  header: Authorization
+
+  secret: ${TOKEN_SECRET}
+
+  expireTime: 1440
+
+
+mybatis:
+
+  typeAliasesPackage: com.ruoyi.**.domain
+
+  mapperLocations: classpath*:mapper/**/*Mapper.xml
+
+  configLocation: classpath:mybatis/mybatis-config.xml
+
+
+pagehelper:
+  helperDialect: mysql
+  supportMethodsArguments: true
+  params: count=countSql
+
+
+swagger:
+
+  enabled: true
+
+  pathMapping: /dev-api
+
+
+xss:
+
+  enabled: true
+
+  excludes: /system/notice
+
+  urlPatterns: /system/*,/monitor/*,/tool/*

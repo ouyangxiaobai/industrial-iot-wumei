@@ -1,0 +1,68 @@
+
+spring:
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driverClassName: com.mysql.cj.jdbc.Driver
+    druid:
+
+      master:
+        url: jdbc:mysql://localhost/wumei-smart?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
+        username: ${DB_USERNAME}
+        password: ${DB_PASSWORD}
+
+      slave:
+
+        enabled: false
+        url:
+        username: ${DB_USERNAME}
+        password: ${DB_PASSWORD}
+
+
+      tdengine-server:
+
+        enabled: false
+        driverClassName: com.taosdata.jdbc.TSDBDriver
+        url: jdbc:TAOS://localhost:6030/wumei_smart_log?timezone=Asia/Beijing&charset=utf-8
+        username: ${DB_USERNAME}
+        password: ${DB_PASSWORD}
+        dbName: wumei_smart_log
+
+
+      initialSize: 5
+
+      minIdle: 10
+
+      maxActive: 20
+
+      maxWait: 60000
+
+      timeBetweenEvictionRunsMillis: 60000
+
+      minEvictableIdleTimeMillis: 300000
+
+      maxEvictableIdleTimeMillis: 900000
+
+      validationQuery: SELECT 1 FROM DUAL
+      testWhileIdle: true
+      testOnBorrow: false
+      testOnReturn: false
+      webStatFilter:
+        enabled: false
+      statViewServlet:
+        enabled: false
+
+        allow:
+        url-pattern: /druid/*
+
+        login-username: ''
+        login-password: ''
+      filter:
+        stat:
+          enabled: false
+
+          log-slow-sql: true
+          slow-sql-millis: 1000
+          merge-sql: true
+        wall:
+          config:
+            multi-statement-allow: true
